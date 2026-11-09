@@ -21,21 +21,38 @@ export class ShellBackgrounds {
         this._injections = new InjectionManager();
         const shellBackgrounds = this;
 
-        this._injections.overrideMethod(
-            WorkspaceAnimation.WorkspaceGroup.prototype,
-            '_init',
-            original => function (workspace, monitor, movingWindow) {
-                original.call(this, workspace, monitor, movingWindow);
-                if (workspace && this._bgManager) {
+        if (WorkspaceAnimation.WorkspaceBackground) {
+            // GNOME 50 gives workspace animations a separate background actor.
+            this._injections.overrideMethod(
+                WorkspaceAnimation.WorkspaceBackground.prototype,
+                '_createBackground',
+                original => function () {
+                    original.call(this);
                     shellBackgrounds._track(
                         this,
                         this._bgManager,
-                        workspace.index(),
-                        monitor.index
+                        this.workspace.index(),
+                        this._monitor.index
                     );
                 }
-            }
-        );
+            );
+        } else {
+            this._injections.overrideMethod(
+                WorkspaceAnimation.WorkspaceGroup.prototype,
+                '_init',
+                original => function (workspace, monitor, movingWindow) {
+                    original.call(this, workspace, monitor, movingWindow);
+                    if (workspace && this._bgManager) {
+                        shellBackgrounds._track(
+                            this,
+                            this._bgManager,
+                            workspace.index(),
+                            monitor.index
+                        );
+                    }
+                }
+            );
+        }
 
         this._injections.overrideMethod(
             WorkspaceModule.Workspace.prototype,

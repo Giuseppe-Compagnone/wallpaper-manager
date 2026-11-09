@@ -28,7 +28,10 @@ export class WallpaperController {
         this._shellBackgrounds = new ShellBackgrounds(
             (workspaceIndex, monitorIndex) =>
                 this._wallpaperFor(workspaceIndex, monitorIndex),
-            manager => this._applyToDesktopManager(manager)
+            manager => {
+                if (Main.layoutManager._bgManagers.includes(manager))
+                    this._applyToDesktopManager(manager);
+            }
         );
         this._shellBackgrounds.enable();
 

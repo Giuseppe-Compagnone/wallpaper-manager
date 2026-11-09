@@ -26,8 +26,8 @@ background shown while switching workspaces.
 
 ## Requirements
 
-- GNOME Shell 46 (Ubuntu 24.04 LTS).
-- Wayland or X11.
+- GNOME Shell 46 (Ubuntu 24.04 LTS) or 50 (Ubuntu 26.04 LTS).
+- Wayland, or X11 on GNOME Shell 46.
 - A folder containing supported image files.
 
 ## Supported image formats
@@ -68,7 +68,7 @@ gnome-extensions install --force \
 
 After installation, open the GNOME **Extensions** application and enable
 **Wallpaper Manager**. If GNOME does not show the extension immediately on
-Wayland, log out and back in; your open applications do not need to be closed.
+Wayland, save your work before logging out and back in.
 
 ## Configuration
 
