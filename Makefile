@@ -1,7 +1,7 @@
 UUID := wallpaper-manager@giuseppe-compagnone.github.io
 ZIP := outputs/$(UUID).shell-extension.zip
 SOURCES := assignment.js fileScanner.js shellBackgrounds.js wallpaperController.js \
-	wallpaper-manager.png COPYING locale
+	COPYING locale
 
 .PHONY: check translations pack install clean
 

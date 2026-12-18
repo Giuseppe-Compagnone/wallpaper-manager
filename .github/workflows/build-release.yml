@@ -138,6 +138,5 @@ jobs:
             ./fileScanner.js
             ./shellBackgrounds.js
             ./wallpaperController.js
-            ./wallpaper-manager.png
             ./COPYING
             ./locale

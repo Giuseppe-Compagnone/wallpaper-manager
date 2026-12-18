@@ -1,7 +1,7 @@
 # Wallpaper Manager
 
 <p align="center">
-  <img src="extension/wallpaper-manager.png"
+  <img src="assets/wallpaper-manager.png"
        alt="Wallpaper Manager icon" width="192" height="192">
 </p>
 

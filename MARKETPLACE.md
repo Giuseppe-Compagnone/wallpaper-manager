@@ -2,7 +2,8 @@
 
 ## Icon
 
-Use `extension/wallpaper-manager.png`.
+Use `assets/wallpaper-manager.png` on the listing. This image is not part of
+the extension package.
 
 ## Name
 

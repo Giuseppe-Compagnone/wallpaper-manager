@@ -18,11 +18,11 @@ Before the first upload:
    `extension/metadata.json` resolves correctly.
 3. Run `make check`, install the generated ZIP, and test the desktop,
    Activities overview, workspace animation, preferences and disable/enable
-   cycle on GNOME Shell 46.
+   cycle on GNOME Shell versions listed in the extension metadata.
 4. Inspect the ZIP and confirm that it contains only runtime files, the schema
    and the license.
 5. Sign in to https://extensions.gnome.org, choose **Add yours**, upload the
-   ZIP from `outputs/`, and set `extension/wallpaper-manager.png` as the
+   ZIP from `outputs/`, and set `assets/wallpaper-manager.png` as the
    extension icon.
 6. Provide screenshots without copyrighted artwork.
 
